@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "author": "Nicolas Mendes dos Santos",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": -44.18, "left": 107.92, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn1",
+      "top": 151.4,
+      "left": -76.8,
+      "attrs": { "color": "grey", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn2",
+      "top": 180.2,
+      "left": -76.8,
+      "attrs": { "color": "white", "xray": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -22.8,
+      "left": -92.2,
+      "attrs": { "color": "cyan" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -22.8,
+      "left": -140.2,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": -13.2,
+      "left": -63.4,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 43.2,
+      "left": -144.55,
+      "rotate": 90,
+      "attrs": { "value": "220000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 43.2,
+      "left": -96.55,
+      "rotate": 90,
+      "attrs": { "value": "220000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 52.8,
+      "left": -67.75,
+      "rotate": 90,
+      "attrs": { "value": "220000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "imu1:GND", "esp:GND.2", "black", [ "v-9.6", "h-67.12" ] ],
+    [ "imu1:VCC", "esp:3V3", "red", [ "v-9.6", "h0.08", "v-9.6", "h-172.8" ] ],
+    [ "imu1:SDA", "esp:21", "purple", [ "v0" ] ],
+    [ "imu1:SCL", "esp:22", "magenta", [ "v0" ] ],
+    [ "btn1:2.r", "esp:GND.1", "black", [ "h39.2", "v-18.8" ] ],
+    [ "btn2:2.r", "esp:GND.1", "black", [ "h39.2", "v-47.6" ] ],
+    [ "esp:13", "btn1:1.l", "green", [ "h-43.01", "v-19.2", "h-38.4" ] ],
+    [ "esp:12", "btn2:1.l", "green", [ "v38.4", "h-91.01" ] ],
+    [ "led2:C", "esp:GND.1", "black", [ "v86.4", "h77.2" ] ],
+    [ "r1:1", "led2:A", "green", [ "h0" ] ],
+    [ "r2:1", "led1:A", "green", [ "h0" ] ],
+    [ "r3:1", "led3:A", "green", [ "h0" ] ],
+    [ "led1:C", "esp:GND.1", "black", [ "v115.2", "h58", "v19.2" ] ],
+    [ "led3:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "r1:2", "esp:14", "green", [ "h9.6", "v46.8" ] ],
+    [ "r3:2", "esp:27", "green", [ "h19.2", "v27.6" ] ],
+    [ "r2:2", "esp:26", "green", [ "h0", "v37.2" ] ]
+  ],
+  "dependencies": {}
+}

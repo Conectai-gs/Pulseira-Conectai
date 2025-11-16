@@ -1,0 +1,192 @@
+{
+	"info": {
+		"_postman_id": "f6fd6479-8cb7-4e64-9b2d-b2db41b22d5d",
+		"name": "Conectaí – Pulseira IoT",
+		"description": "Collection FIWARE para dispositivo worker001 integrado via IoT Agent MQTT.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47324987",
+		"_collection_link": "https://tsk1i1-4021544.postman.co/workspace/Nicolas-Mendes-dos-Santos's-Wor~e361dfff-a0b1-4945-8b07-32523fd3f407/collection/47324987-f6fd6479-8cb7-4e64-9b2d-b2db41b22d5d?action=share&source=collection_link&creator=47324987"
+	},
+	"item": [
+		{
+			"name": "Provisionar Grupo",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "fiware-service",
+						"value": "smart",
+						"type": "text"
+					},
+					{
+						"key": "fiware-servicepath",
+						"value": "/",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"services\": [\r\n    {\r\n      \"apikey\": \"\",\r\n      \"cbroker\": \"http://{{url}}:1026\",\r\n      \"entity_type\": \"Thing\",\r\n      \"resource\": \"/TEF\",\r\n      \"protocol\": \"PDI-IoTA-UltraLight\",\r\n      \"transport\": \"MQTT\"\r\n    }\r\n  ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{url}}:4041/iot/services",
+					"protocol": "http",
+					"host": [
+						"{{url}}"
+					],
+					"port": "4041",
+					"path": [
+						"iot",
+						"services"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Dispositivo",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "fiware-service",
+						"value": "smart",
+						"type": "text"
+					},
+					{
+						"key": "fiware-servicepath",
+						"value": "/",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"devices\": [\r\n    {\r\n      \"device_id\": \"worker001\",\r\n      \"entity_name\": \"urn:ngsi-ld:Worker:001\",\r\n      \"entity_type\": \"Worker\",\r\n      \"protocol\": \"PDI-IoTA-UltraLight\",\r\n      \"transport\": \"MQTT\",\r\n      \"commands\": [],\r\n      \"attributes\": [\r\n        { \"object_id\": \"m\", \"name\": \"motion\", \"type\": \"Number\" },\r\n        { \"object_id\": \"state\", \"name\": \"state_code\", \"type\": \"Integer\" },\r\n        { \"object_id\": \"time\", \"name\": \"totalTime_sec\", \"type\": \"Integer\" }\r\n      ]\r\n    }\r\n  ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{url}}:4041/iot/devices",
+					"protocol": "http",
+					"host": [
+						"{{url}}"
+					],
+					"port": "4041",
+					"path": [
+						"iot",
+						"devices"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Requerir Dados",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "fiware-service",
+						"value": "smart",
+						"type": "text"
+					},
+					{
+						"key": "fiware-servicepath",
+						"value": "/",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://{{url}}:1026/v2/entities/urn:ngsi-ld:Worker:001",
+					"protocol": "http",
+					"host": [
+						"{{url}}"
+					],
+					"port": "1026",
+					"path": [
+						"v2",
+						"entities",
+						"urn:ngsi-ld:Worker:001"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Requerir Estado",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "fiware-service",
+						"value": "smart",
+						"type": "text"
+					},
+					{
+						"key": "fiware-servicepath",
+						"value": "/",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://{{url}}:1026/v2/entities/urn:ngsi-ld:Worker:001/attrs/state_code",
+					"protocol": "http",
+					"host": [
+						"{{url}}"
+					],
+					"port": "1026",
+					"path": [
+						"v2",
+						"entities",
+						"urn:ngsi-ld:Worker:001",
+						"attrs",
+						"state_code"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Requerir Tempo de serviço",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "fiware-service",
+						"value": "smart",
+						"type": "text"
+					},
+					{
+						"key": "fiware-servicepath",
+						"value": "/",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://{{url}}:1026/v2/entities/urn:ngsi-ld:Worker:001/attrs/totalTime_sec",
+					"protocol": "http",
+					"host": [
+						"{{url}}"
+					],
+					"port": "1026",
+					"path": [
+						"v2",
+						"entities",
+						"urn:ngsi-ld:Worker:001",
+						"attrs",
+						"totalTime_sec"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
